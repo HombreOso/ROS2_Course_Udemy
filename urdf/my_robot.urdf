@@ -29,10 +29,25 @@
         <material name="grey" />
     </link>
 
+    <link name="third_link">
+        <visual>
+            <geometry>
+                <box size="0.1 0.1 0.1" />
+            </geometry>
+            <origin xyz="0 0 0.05" rpy="0 0 0" />
+            <material name="grey" />
+        </visual>
+    </link>
+
     <joint name="base_second_joint" type="fixed">
         <parent link="base_link" />
         <child link="second_link" />
         <origin xyz="0 0 0.2" rpy="0 0 0" />
     </joint>
 
+    <joint name="second_thrird_joint" type="fixed">
+        <parent link="second_link" />
+        <child link="third_link" />
+        <origin xyz="0 0 0.2" rpy="0 0 0" />
+    </joint>
 </robot>
