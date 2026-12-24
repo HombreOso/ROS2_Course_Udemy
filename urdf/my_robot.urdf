@@ -1,11 +1,18 @@
-<?xml version+"1.0"?>
+<?xml version="1.0"?>
 <robot name="my_robot">
+
+    <material name="green">
+        <color rgba="0 0.5 0 1" />
+    </material>
+
     <link name="base_link">
         <visual>
             <geometry>
                 <box size="0.6 0.4 0.2" />
             </geometry>
-            <origin xyz="0 0 0" rpy="0 0 0" />
+            <origin xyz="0 0 0.1" rpy="0 0 0" />
+            <material name="green" />
         </visual>
     </link>
+
 </robot>
