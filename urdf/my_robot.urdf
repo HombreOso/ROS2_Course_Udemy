@@ -53,9 +53,6 @@
     </link>
 
     <link name="base_footprint_link">
-        <visual>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-        </visual>
     </link>
 
     <joint name="base_right_wheel_joint" type="continuous">
