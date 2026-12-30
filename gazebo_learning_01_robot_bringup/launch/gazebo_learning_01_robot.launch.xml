@@ -12,7 +12,7 @@
 <param name="robot_description" value="$(command 'xacro $(var urdf_path)')"/>
 </node>
 <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
-<arg name="gz_args" value="$(find-pkg-share gazebo_learning_01_robot_bringup)/worlds/test_world.sdf -r"/>
+<arg name="gz_args" value="$(find-pkg-share gazebo_learning_01_robot_bringup)/worlds/warehouse_world.sdf -r"/>
 <!-- <arg name="gz_args" value="empty.sdf -r" /> -->
 </include>
 <node pkg="ros_gz_sim" exec="create" args="-topic robot_description"/>
