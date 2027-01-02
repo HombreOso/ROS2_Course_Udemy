@@ -2,9 +2,8 @@
 
 # joint_state_publisher_gui publishes every slider as one JointState message
 # on /joint_states. Gazebo's JointPositionController cannot consume that
-# message: each arm joint expects its own Float64 command. This node is the
-# adapter between those two interfaces. Wheel joints are ignored so driving
-# stays on /cmd_vel.
+# message: each controlled joint expects its own Float64 command. This node is
+# the adapter between those two interfaces. Arm and wheel joints are forwarded.
 
 import rclpy
 from rclpy.node import Node
@@ -28,11 +27,11 @@ class JointCommandFromGui(Node):
             for name, topic in self.joint_topics.items()
         }
         self.create_subscription(JointState, 'joint_states', self.callback, 10)
-        self.get_logger().info('Forwarding GUI joint positions to Gazebo arm controllers')
+        self.get_logger().info('Forwarding GUI joint positions to Gazebo controllers')
 
     def callback(self, msg):
         # JointState stores names and positions as parallel arrays.
-        # Only the two arm joints have Gazebo command publishers.
+        # Arm and wheel joints have Gazebo command publishers.
         for name, position in zip(msg.name, msg.position):
             publisher = self.publishers_.get(name)
             if publisher is None:

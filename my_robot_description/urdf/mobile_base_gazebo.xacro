@@ -6,8 +6,15 @@
         <mu2 value="0.1"/>
     </gazebo>
 
+    <!--
+        DiffDrive is disabled while the GUI sliders own the wheel joints.
+        DiffDrive and JointPositionController cannot command the same wheels
+        at the same time. Restore this plugin only after removing the wheel
+        position controllers below.
+    -->
+    <!--
     <gazebo>
-        <plugin 
+        <plugin
             filename="gz-sim-diff-drive-system"
             name="gz::sim::systems::DiffDrive">
             <left_joint>base_left_wheel_joint</left_joint>
@@ -18,35 +25,23 @@
             <child_frame_id>base_footprint</child_frame_id>
         </plugin>
     </gazebo>
+    -->
 
     <gazebo>
-        <plugin 
+        <plugin
             filename="gz-sim-joint-state-publisher-system"
             name="gz::sim::systems::JointStatePublisher">
-            
             <joint_name>base_left_wheel_joint</joint_name>
             <joint_name>base_right_wheel_joint</joint_name>
-            
-        </plugin>
-    </gazebo>
-
-    <gazebo>
-        <plugin 
-            filename="gz-sim-joint-state-publisher-system"
-            name="gz::sim::systems::JointStatePublisher">
-            
             <joint_name>arm_base_forearm_joint</joint_name>
-            <!-- Command topic for the elbow joint. -->
             <joint_name>forearm_hand_joint</joint_name>
-            
         </plugin>
     </gazebo>
 
     <!--
-        Position controllers let ROS sliders move the arm inside Gazebo.
+        Position controllers let ROS sliders move the arm and wheels in Gazebo.
         Each plugin listens for one gz.msgs.Double command. joint_command_from_gui
         publishes that command, and ros_gz_bridge converts Float64 into Double.
-        The wheel joints are not controlled here; DiffDrive owns them.
     -->
     <gazebo>
         <plugin
@@ -65,6 +60,7 @@
         <plugin
             filename="gz-sim-joint-position-controller-system"
             name="gz::sim::systems::JointPositionController">
+            <!-- Command topic for the elbow joint. -->
             <joint_name>forearm_hand_joint</joint_name>
             <topic>/model/my_robot/joint/forearm_hand_joint/cmd_pos</topic>
             <p_gain>10</p_gain>
@@ -75,11 +71,28 @@
 
     <gazebo>
         <plugin
-            filename="gz-sim-joint-state-publisher-system"
-            name="gz::sim::systems::JointStatePublisher">
+            filename="gz-sim-joint-position-controller-system"
+            name="gz::sim::systems::JointPositionController">
+            <!-- Command topic for the left wheel joint. -->
             <joint_name>base_left_wheel_joint</joint_name>
-            <joint_name>base_right_wheel_joint</joint_name>
+            <topic>/model/my_robot/joint/base_left_wheel_joint/cmd_pos</topic>
+            <p_gain>10</p_gain>
+            <i_gain>0.1</i_gain>
+            <d_gain>1</d_gain>
         </plugin>
-    </gazebo>   
+    </gazebo>
+
+    <gazebo>
+        <plugin
+            filename="gz-sim-joint-position-controller-system"
+            name="gz::sim::systems::JointPositionController">
+            <!-- Command topic for the right wheel joint. -->
+            <joint_name>base_right_wheel_joint</joint_name>
+            <topic>/model/my_robot/joint/base_right_wheel_joint/cmd_pos</topic>
+            <p_gain>10</p_gain>
+            <i_gain>0.1</i_gain>
+            <d_gain>1</d_gain>
+        </plugin>
+    </gazebo>
 
 </robot>
