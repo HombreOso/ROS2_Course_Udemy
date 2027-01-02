@@ -12,7 +12,10 @@
      <param name="robot_description" value="$(command 'xacro $(var urdf_path)')"/>
 </node>
 
+<!-- Sliders publish /joint_states. That updates RViz through robot_state_publisher. -->
 <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" output="screen" />
+<!-- Turns those slider values into the per-joint commands Gazebo controllers require. -->
+<node pkg="gazebo_learning_01_robot_bringup" exec="joint_command_from_gui.py" output="screen" />
 <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
 <arg name="gz_args" value="$(find-pkg-share gazebo_learning_01_robot_bringup)/worlds/warehouse_world.sdf -r"/>
 <!-- <arg name="gz_args" value="empty.sdf -r" /> -->

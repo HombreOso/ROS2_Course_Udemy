@@ -13,4 +13,9 @@ install(
         DESTINATION share/${PROJECT_NAME}/
         )
 
+install(PROGRAMS
+        scripts/joint_command_from_gui.py
+        DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()
